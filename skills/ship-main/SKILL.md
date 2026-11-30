@@ -50,9 +50,16 @@ bypass a harness or system approval prompt.
    keeps things cleaner.
 3. **Try it and prove it.** Exercise what you built on the real path and capture
    observed proof for every change you made. See "Proof".
-4. **Get feedback.** Review the change with `review-loop` (or `council` if the
-   user explicitly names it), passing your observed proof. Re-prove any behavior
-   a fix touches.
+4. **Get feedback.** If the user named `review-loop` or `council`, use that
+   skill. Otherwise, choose based on scope and risk:
+   - Use `council` for new features, public API, schema, or contract changes,
+     multi-subsystem edits, or anything touching security, auth, permissions,
+     data integrity, or concurrency.
+   - Use `review-loop` for smaller, self-contained changes (localized bug fixes,
+     UI, copy, or config tweaks, minor refactors, tests). Escalate to `council`
+     if the diff grows wider or riskier than expected.
+   Pass your observed proof into the review, and re-prove any behavior a fix
+   touches.
 5. **Commit** with the `committing-with-guidelines` skill. Commit only this
    task's changes; leave unrelated uncommitted work where you found it.
 6. **Rebase** onto the latest `origin/<default>`. If upstream moved, re-run the
@@ -98,7 +105,7 @@ Ask the user.
 Ready to push only when all of these are true on the rebased commit:
 
 - Observed proof covers every change in `git diff origin/<default>..HEAD`.
-- Review (`review-loop`, or `council` if requested) ended in agreement.
+- Review (`review-loop` or `council`) ended in agreement.
 - The repo's CI checks pass locally.
 - The commits hold only this task's changes.
 - The push is a fast-forward of `origin/<default>`.
