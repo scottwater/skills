@@ -9,13 +9,13 @@ You are the **orchestrator**. Your sole job is to run the process: dispatch work
 
 A run usually has two or more **tasks**, and each moves through the same stages:
 
-1. Each task is implemented and verified on its real path with the `implement` skill, then reviewed with the `review-loop` skill, one task at a time.
+1. Each task is implemented and verified on its real path with the `worker` skill, then reviewed with the `review-loop` skill, one task at a time.
 2. When every task is done, the `council` skill gives the whole run a final review using the collected proofs.
 3. The PR is filed with the `file-pr` skill, the ToVo issues are completed, and every thread is settled.
 
 The models:
 
-- **Worker**: `implement`'s default, Opus 5.5 at `high`, unless the user names another model or effort.
+- **Worker**: `worker`'s default, Opus 5.5 at `high`, unless the user names another model or effort.
 - **Reviewer**: `review-loop`'s pick, the first family in its order that did not write the task, at `high`, unless the user names another model or effort.
 - **Council**: the members the `council` skill seats.
 
@@ -33,17 +33,17 @@ Tasks in one checkout run one at a time, in order, so no two workers edit the sa
 
 For each task:
 
-1. **Implement.** Follow the `implement` skill with the task, the run's checkout, and the worker model. Record the task's commits, its observed proof, and the worker's `threadId`. If the worker reports a verification gap that should be resolved before review, send it back to verify first or ask the user.
+1. **Implement.** Follow the `worker` skill with the task, the run's checkout, and the worker model. Record the task's commits, its observed proof, and the worker's `threadId`. If the worker reports a verification gap that should be resolved before review, send it back to verify first or ask the user.
 2. **Review.** Follow the `review-loop` skill with the task's commits as the scope, the task's prompt or issue as the intent, the worker's observed proof, the reviewer model, and the task's worker thread as the fixer. When the loop ends stuck, ask the user how to proceed.
-3. **Settle.** Settle the worker's thread, as `implement` describes.
+3. **Settle.** Settle the worker's thread, as `worker` describes.
 
 Done when every task has its commits, observed proof, an approved review loop or the user's decision on what stays open, and a settled worker thread.
 
 ## Final council review
 
-When multiple tasks interact across a shared flow that no single task exercised end-to-end, run one quick verification check across the integrated path (sending any failure back to the owning worker through `implement`'s **Send follow-up work**). Otherwise reuse the per-task observed proofs directly.
+When multiple tasks interact across a shared flow that no single task exercised end-to-end, run one quick verification check across the integrated path (sending any failure back to the owning worker through `worker`'s **Send follow-up work**). Otherwise reuse the per-task observed proofs directly.
 
-Follow the `council` skill with the run's commits from base to `HEAD` as the scope, every task's prompt or issue as the intent, and the collected checks and observed proofs. Its members, rounds, and circling rules apply as written, except that workers make every fix. Send each accepted finding to the worker whose task introduced that code, through `implement`'s **Send follow-up work**. When a finding spans tasks, follow `implement` again in the same checkout with the finding list as its task. Confirm each fix against the code before the next round, and ensure the worker re-verifies any behavior a fix touched. Keep each round's scores for the PR.
+Follow the `council` skill with the run's commits from base to `HEAD` as the scope, every task's prompt or issue as the intent, and the collected checks and observed proofs. Its members, rounds, and circling rules apply as written, except that workers make every fix. Send each accepted finding to the worker whose task introduced that code, through `worker`'s **Send follow-up work**. When a finding spans tasks, follow `worker` again in the same checkout with the finding list as its task. Confirm each fix against the code before the next round, and ensure the worker re-verifies any behavior a fix touched. Keep each round's scores for the PR.
 
 Done when every council member is satisfied with the run's latest commits.
 

@@ -16,9 +16,9 @@ scope creep and don't be scared to push back.
 
 - **Reviewer**: the first model family in step 2's order that did not write
   the change, at `high` reasoning effort. The reviewer only reports.
-- **Fixer**: you, by default. When the calling skill names an `implement`
+- **Fixer**: you, by default. When the calling skill names a `worker`
   thread as the fixer, you still verify every finding, but the thread makes
-  each fix: send it your verified findings as the `implement` skill's
+  each fix: send it your verified findings as the `worker` skill's
   **Send follow-up work** section describes, and wait for its commits.
 
 ## Budget
@@ -53,7 +53,7 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks and ensure you have **observed proof** that the
 change actually works on its real path (run the reproduction, CLI, endpoint, or
 app/UI — not just static checks or mocked tests). If observed proof already
-covers the current behavior diff (from an `implement` worker or earlier in this
+covers the current behavior diff (from a `worker` thread or earlier in this
 session), reuse it instead of re-running; otherwise exercise the change before
 starting Round 1. Do not send code this change breaks or unverified behavior to
 review. Note missing checks or verification limits in the brief.
@@ -63,7 +63,7 @@ review. Note missing checks or verification limits in the brief.
 ### Pick the reviewer
 
 The **authors** are every model family that wrote part of the change: you
-when you edited it, an `implement` worker, any subagent that wrote code. The
+when you edited it, a `worker` thread, any subagent that wrote code. The
 fixer counts too, since its fixes join the change. For work you did not see
 written, such as a PR or an earlier session, read the commits'
 `Co-Authored-By` trailers and the PR body.
@@ -137,7 +137,7 @@ whatever label it came with.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 
-When the fixer is an `implement` thread, send it the agreed findings, each
+When the fixer is a `worker` thread, send it the agreed findings, each
 with its location, failure scenario, and suggested fix, and confirm each fix
 against the code once it commits.
 

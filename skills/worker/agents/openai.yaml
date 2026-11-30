@@ -1,0 +1,3 @@
+interface:
+  display_name: "Worker"
+  short_description: "Delegate a task to a T3 worker thread that implements, proves, and commits locally"

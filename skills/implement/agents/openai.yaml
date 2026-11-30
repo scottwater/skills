@@ -1,0 +1,3 @@
+interface:
+  display_name: "Implement"
+  short_description: "Implement with atomic commits, proof, and review — keep local or land via main or pr"

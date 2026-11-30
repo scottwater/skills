@@ -1,3 +1,0 @@
-interface:
-  display_name: "Build"
-  short_description: "Build, prove, and review a change locally without pushing or opening a PR"
