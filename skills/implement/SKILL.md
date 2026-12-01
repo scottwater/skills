@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement a change in this session with atomic commits, observed proof, and scope-based review (review-loop or council), then keep it local or land via main or pr. Supports composable flags: main, main hold, pr, pr merge, council, loop, convince-me, no-commit. Use when asked to implement, build and verify, ship to main, or ship a PR.
+description: Implement a change in this session with atomic commits, observed proof, and scope-based review (review-loop or council), then keep it local or land via main or pr. Supports composable flags (main, main hold, pr, pr merge, council, loop, convince-me, no-commit). Use when asked to implement, build and verify, ship to main, or ship a PR.
 ---
 
 # Implement
