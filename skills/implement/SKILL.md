@@ -25,7 +25,7 @@ Modifiers combine freely in any order (for example: `implement`,
     [`references/land-pr.md`](references/land-pr.md) before step 1 so branch
     setup, auto-merge guardrails, and merge-gate rules apply.
 - **Review** (default: **auto-scoped by risk**): pass `council` to force the
-  4-provider council, or `loop` / `review-loop` to force a single non-author
+  multi-provider council, or `loop` / `review-loop` to force a single non-author
   review loop.
 - **Proof** (default: **observed proof**): pass `convince-me` to run a formal
   claim-by-claim `convince-me` verification pass before review.
