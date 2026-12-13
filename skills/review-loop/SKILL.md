@@ -77,7 +77,6 @@ is not an author and resolves at `high`:
 | 1 | Gemini Neon | `antigravity` |
 | 2 | Claude Opus | `claudeAgent` |
 | 3 | Muse Wonder Full | `muse` |
-| 4 | GPT Astra | `codex` |
 
 Use the newest version of that family the live catalog lists, at `high`.
 When a family has no runnable instance at `high`, take the next one and note
