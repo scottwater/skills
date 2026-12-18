@@ -60,7 +60,7 @@ Adapted from the **DSA Codebase Audit** prompt shared by [Aaron Francis](https:/
 
 ### Orchestrate
 
-`orchestrate`: Turn the current T3 Code session into an orchestrator that writes no code. Pass two or more prompts or ToVo issues (one works too). Each task is built and verified on its real path in its own T3 worker thread with `worker`, then reviewed with `review-loop`; the orchestrator checks every finding against the code and sends confirmed ones back to that worker to fix. Once every task is done, it gives the run a final `council` review using the collected proofs, files a PR with `file-pr`, marks the finished ToVo issues `completed`, and settles every thread it used, its own included.
+`orchestrate`: Turn the current T3 Code session into an orchestrator that writes no code. Pass two or more prompts or ToVo issues (one works too). Each task is built and verified on its real path in its own T3 worker thread with `worker`, then reviewed with `review-loop`; the orchestrator checks every finding against the code and sends confirmed ones back to that worker to fix. Once every task is done, it gives the run a final `council` review using the collected proofs, files a PR with `file-pr`, marks the finished ToVo issues `completed`, and settles only threads it confirms are unpinned, including its own.
 
 ### Herdr Quorum
 
@@ -80,7 +80,7 @@ The Python 3 launcher uses the documented CLI mappings without discovery, starts
 
 ### Worker
 
-`worker`: Hand a task to a T3 worker thread that implements it, runs the project's checks, exercises what it built on its real path to report observed proof, and commits without pushing. The worker runs Opus 5.5 at `high` reasoning effort unless you or the calling skill name another model or effort. The calling agent answers the worker's questions, sends it follow-up fixes, and settles its thread when the work is done. `orchestrate` uses it for every task.
+`worker`: Hand a task to a T3 worker thread that implements it, runs the project's checks, exercises what it built on its real path to report observed proof, and commits without pushing. The worker runs Opus 5.5 at `high` reasoning effort unless you or the calling skill name another model or effort. The calling agent answers the worker's questions, sends it follow-up fixes, and settles its thread when the work is done and the thread is confirmed unpinned. `orchestrate` uses it for every task.
 
 ### Review Loop
 

@@ -11,7 +11,7 @@ A run usually has two or more **tasks**, and each moves through the same stages:
 
 1. Each task is implemented and verified on its real path with the `worker` skill, then reviewed with the `review-loop` skill, one task at a time.
 2. When every task is done, the `council` skill gives the whole run a final review using the collected proofs.
-3. The PR is filed with the `file-pr` skill, the ToVo issues are completed, and every thread is settled.
+3. The PR is filed with the `file-pr` skill, the ToVo issues are completed, and only confirmed unpinned threads are settled.
 
 The models:
 
@@ -35,9 +35,9 @@ For each task:
 
 1. **Implement.** Follow the `worker` skill with the task, the run's checkout, and the worker model. Record the task's commits, its observed proof, and the worker's `threadId`. If the worker reports a verification gap that should be resolved before review, send it back to verify first or ask the user.
 2. **Review.** Follow the `review-loop` skill with the task's commits as the scope, the task's prompt or issue as the intent, the worker's observed proof, the reviewer model, and the task's worker thread as the fixer. When the loop ends stuck, ask the user how to proceed.
-3. **Settle.** Settle the worker's thread, as `worker` describes.
+3. **Settle.** Apply the pin check in `worker` before settling the worker's thread.
 
-Done when every task has its commits, observed proof, an approved review loop or the user's decision on what stays open, and a settled worker thread.
+Done when every task has its commits, observed proof, an approved review loop or the user's decision on what stays open, and a worker thread settled or kept open by the pin check.
 
 ## Final council review
 
@@ -57,9 +57,9 @@ The open PR is where the run ends; the user merges it. Leave it open and unmerge
 
 Complete every ToVo issue whose task is fully implemented, verified, and reviewed: set it to `completed` with `issue_set_status`, giving a reason that names its commits and links the PR. Leave an issue with post-merge work or an accepted gap `in_progress`, and name that work or gap in the reason.
 
-Settle every worker thread that a council fix unsettled, then settle this thread with `t3_thread_organize` (`action: "settle"`) as your last call before the report.
+Repeat the `worker` pin check for each worker thread reopened during council fixes. Apply the same paginated check to this thread last, matching `currentThreadId` in `t3_thread_list`. Settle each thread only on a fresh match with `pinned: false`.
 
-Done when every issue is `completed` or carries a reason for staying open, and every thread from the run, this one included, is settled.
+Done when every issue is `completed` or carries a reason for staying open, and each thread is settled or kept open because it is pinned or its pin status is unknown.
 
 ## Report
 

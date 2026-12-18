@@ -45,6 +45,6 @@ Review findings and other fixes go back to the same worker. When its thread is s
 
 ## Settle and report
 
-Settle the worker's thread with `t3_thread_organize` (`action: "settle"`) when no more work will go to it: right after your report when you run this skill on its own, or when the calling skill says so.
+After your standalone report or when the calling skill requests settlement, look up the finished worker's `threadId` in `t3_thread_list` using its `projectId` or `allProjects: true` if unknown. Pass `nextCursor` as `cursor` until found or exhausted. Call `t3_thread_organize` (`action: "settle"`) only if the fresh matching entry has `pinned: false`. Otherwise leave it open and count the task as complete.
 
 Report the worker's thread linked as `[title](t3-thread://v1/<threadId>)`, its model and effort, its commits, its checks with their results, and its observed proof.
