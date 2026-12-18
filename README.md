@@ -24,6 +24,10 @@ See the [skills CLI](https://github.com/vercel-labs/skills) for more options and
 
 `simplify`: Explicitly invoke a behavior-preserving refinement pass over an implementation to simplify, deduplicate, reorganize, remove low-value tests, and eliminate unnecessary churn.
 
+### Catch Up
+
+[`catch-up`](skills/catch-up/SKILL.md) gives a 15-second recap when you ask “catch me up” or “where did we leave off?” It checks local work, linked issues, and live PR status, then recommends whether to continue, rework, or drop the work. A recap is read-only. Pinned T3 threads stay open even during bulk cleanup.
+
 ### Session Review
 
 `session-review`: Report what recent project work took from the invoking agent's session logs: token usage and estimated cost, subagents and models, skills/plugins/extensions used, and repeated attempts around tooling or workflow problems. Supply a timeframe and focus; when no timeframe is given, reviews the current project's preceding seven days. Reports inline unless a file is requested, such as `/session-review look at the last 3 days and generate a 3-day-report.md`.
@@ -108,7 +112,7 @@ Retired skills live in [archive](archive/): `code-quorum`, `gpt-image-prompts`, 
 
 `rigor`, `blast-radius`, `bro`, `how`, and `why`, along with the human-voice direction in `slop-monkey`, were influenced by, borrowed from, and shamelessly stolen from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [Lauren “poteto” Tan](https://x.com/poteto). They have been adapted here to remove Cursor- and model-specific assumptions and to follow this repository's skill-writing conventions.
 
-`implement` (its PR/main landing playbooks), `modernize`, `review-loop`, `council`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are adapted from [tstack](https://github.com/t3dotgg/tstack) by [Theo Browne](https://x.com/theo). These versions do not wait for AI review bots, and `council` seats a fixed T3 council instead of picking each provider's latest flagship.
+`catch-up`, `implement` (its PR/main landing playbooks), `modernize`, `review-loop`, `council`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are adapted from [tstack](https://github.com/t3dotgg/tstack) by [Theo Browne](https://x.com/theo). These versions do not wait for AI review bots, and `council` seats a fixed T3 council instead of picking each provider's latest flagship.
 
 `agent-speak` is adapted from Matt Pocock's original [`writing-for-agents`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) skill.
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Resume a coding thread with a verified status and next step"
