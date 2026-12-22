@@ -48,7 +48,7 @@ inside:
 
 ```markdown
 <details>
-<summary>Claude Opus 5.5 (xhigh) in Claude Code</summary>
+<summary>Claude Opus 5.6 (xhigh) in Claude Code</summary>
 
 ## Implementation
 

@@ -80,7 +80,7 @@ The Python 3 launcher uses the documented CLI mappings without discovery, starts
 
 ### Worker
 
-`worker`: Hand a task to a T3 worker thread that implements it, runs the project's checks, exercises what it built on its real path to report observed proof, and commits without pushing. The worker runs Opus 5.5 at `high` reasoning effort unless you or the calling skill name another model or effort. The calling agent answers the worker's questions, sends it follow-up fixes, and settles its thread when the work is done and the thread is confirmed unpinned. `orchestrate` uses it for every task.
+`worker`: Hand a task to a T3 worker thread that implements it, runs the project's checks, exercises what it built on its real path to report observed proof, and commits without pushing. The worker runs Opus 5.6 at `high` reasoning effort unless you or the calling skill name another model or effort. The calling agent answers the worker's questions, sends it follow-up fixes, and settles its thread when the work is done and the thread is confirmed unpinned. `orchestrate` uses it for every task.
 
 ### Review Loop
 
@@ -88,7 +88,7 @@ The Python 3 launcher uses the documented CLI mappings without discovery, starts
 
 ### Council
 
-`council`: Review work with four models from four providers: Claude Opus 5.5, GPT Astra 6.3, Muse Wonder Full, and Gemini 4 Neon, each at high reasoning effort unless you ask for another. Requires observed proof that the implementation works on its real path before Round 1 (reusing proof from a `worker` thread or earlier in the session). Runs only through T3 Code's `delegate_task` and never substitutes a missing member; carries on when at least three members are available, and stops below that unless you override the quorum. Each round, members score the work out of 10; the calling agent checks findings, fixes confirmed ones, and runs another round until every present member is satisfied. Round scores go into the PR description. `implement` (for features and higher-risk changes, or when requested) and `orchestrate` use it for review.
+`council`: Review work with four models from four providers: Claude Opus 5.6, GPT Astra 6.3, Muse Wonder Full, and Gemini 4 Neon, each at high reasoning effort unless you ask for another. Requires observed proof that the implementation works on its real path before Round 1 (reusing proof from a `worker` thread or earlier in the session). Runs only through T3 Code's `delegate_task` and never substitutes a missing member; carries on when at least three members are available, and stops below that unless you override the quorum. Each round, members score the work out of 10; the calling agent checks findings, fixes confirmed ones, and runs another round until every present member is satisfied. Round scores go into the PR description. `implement` (for features and higher-risk changes, or when requested) and `orchestrate` use it for review.
 
 ### File PR
 

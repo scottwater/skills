@@ -68,8 +68,8 @@ fixer counts too, since its fixes join the change. For work you did not see
 written, such as a PR or an earlier session, read the commits'
 `Co-Authored-By` trailers and the PR body.
 
-No family reviews its own code, whatever the version: Opus 5.4 does not
-review Opus 5.5's work. The reviewer is the first family in this order that
+No family reviews its own code, whatever the version: Opus 5.5 does not
+review Opus 5.6's work. The reviewer is the first family in this order that
 is not an author and resolves at `high`:
 
 | Order | Family | Native driver |

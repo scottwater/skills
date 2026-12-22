@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Hand a task to a T3 worker thread that implements, proves, and commits it locally, Opus 5.5 on high by default. Use when asked to delegate implementation to a worker thread, or when another skill asks for a worker thread.
+description: Hand a task to a T3 worker thread that implements, proves, and commits it locally, Opus 5.6 on high by default. Use when asked to delegate implementation to a worker thread, or when another skill asks for a worker thread.
 ---
 
 # Worker
@@ -9,7 +9,7 @@ Hand one task to a **worker**: a top-level T3 thread that implements it, runs th
 
 ## Pick the model
 
-The worker runs Opus 5.5 at `high` reasoning effort. Use the model and effort the user or calling skill names instead.
+The worker runs Opus 5.6 at `high` reasoning effort. Use the model and effort the user or calling skill names instead.
 
 Call `orchestrator_capabilities` and resolve the worker to an exact `providerInstanceId`, model `id`, and the reasoning-effort option the catalog lists for it. Prefer the provider's native driver (`claudeAgent` for Claude models, `codex` for OpenAI models). When the model or effort is unavailable, tell the user what is missing and ask how to proceed. Never substitute a model.
 
